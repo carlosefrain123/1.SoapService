@@ -1,0 +1,22 @@
+Version1:
+Imagina que esto es un bunker de supervivientes durante un apocalipsis zombie, y este código es el protocolo de registro para nuevos refugiados.
+Paso a paso:
+
+Se construye el bunker (new soap_server()): Se levanta un puesto de control en la entrada del refugio.
+Se pone un cartel de reglas (configureWSDL): Un letrero en la puerta dice: "Este puesto sirve para registrar nuevos refugiados (categoría InsertCategoria)".
+Se define qué debe traer el refugiado (addComplexType InsertCategoria): El guardia grita: "para entrar necesito 3 cosas: tu nombre, tu apellido y tu correo (o forma de contactarte)".
+Se define qué te dará el guardia a cambio (addComplexType response): El cartel dice: "te daré una señal: true (pasaste) o false (rechazado)".
+Se conecta el formulario con el guardia que decide (register): El papel de registro está conectado a un guardia interno llamado InsertCategoriaService, que es quien procesa todo.
+Llega un sobreviviente a la reja (file_get_contents("php://input")): Un sobreviviente llega corriendo (con zombies detrás) y entrega un papel con su nombre, apellido y correo escritos en un formato muy específico que el bunker exige.
+El puesto de control procesa el papel ($server->service($POST_DATA)):
+
+El sistema abre el papel.
+Ve que pide "InsertCategoria" (registrar nuevo miembro).
+Llama al guardia InsertCategoriaService($request) con los datos del sobreviviente.
+
+
+El guardia interno responde (function InsertCategoriaService): El guardia recibe el nombre, apellido y correo del sobreviviente... pero no anota nada en la lista oficial del bunker todavía. Solo levanta el pulgar y dice "true, ¡puedes pasar!" — sin importar quién seas o qué hayas escrito.
+El bunker te devuelve la respuesta (return array("Resultado" => true)): Te entregan un papelito que dice "✅ Resultado: true", como un brazalete temporal.
+
+
+En resumen para el niño (versión zombie): Llega un sobreviviente, entrega sus datos en la reja, el guardia finge anotarlo en el registro oficial del bunker y le da un "pase verde" (true) automáticamente — pero en realidad nadie quedó anotado de verdad todavía. Es solo el portón abriéndose; falta construir la oficina donde realmente se guarda el registro (la base de datos).
