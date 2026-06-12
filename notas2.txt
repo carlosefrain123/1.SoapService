@@ -36,3 +36,20 @@ Saca la ficha (require Usuario.php).
 Crea una nueva ficha (new Usuario()).
 Llama a insert_usuario(...) con los datos del sobreviviente, que se guardan de verdad en la base de datos.
 Recién ahí responde Resultado => true.
+
+versión 3:
+Este archivo es el "cliente": el sobreviviente que prepara su carta formal y la lleva al bunker.
+
+$location: la dirección del bunker (el servidor SOAP, InsertCategoria.php), apuntando a su WSDL (el cartel de reglas).
+$request: la carta formal en XML (envelope SOAP) que contiene los datos del sobreviviente: usu_nom = "usua", usu_ape = "rio2", usu_correo = "usua2@gmail.com". Esta carta sigue exactamente el formato que el bunker exige (namespace InsertCategoriaSOAP, tipo InsertCategoria).
+Imprime la carta (print($request)) para que tú veas qué se está enviando (debug).
+$headers: las "etiquetas del sobre" — le dicen al servidor qué tipo de contenido es (XML), qué acción SOAP se pide (InsertCategoriaService), etc.
+cURL (curl_init, curl_setopt, etc.): es el mensajero que lleva la carta físicamente al bunker:
+
+CURLOPT_POST → la entrega como un paquete POST.
+CURLOPT_POSTFIELDS → el contenido del paquete es la carta XML.
+CURLOPT_RETURNTRANSFER → en vez de mostrar la respuesta directo, la guarda en una variable para procesarla.
+
+
+curl_exec($ch): el mensajero entrega la carta y espera la respuesta del guardia → la guarda en $response.
+Imprime la respuesta: muestra lo que respondió el bunker (debería ser el XML con Resultado: true, o un error si algo falló).

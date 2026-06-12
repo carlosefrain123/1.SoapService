@@ -8,3 +8,14 @@ composer require nusoap
 - vendor
 - composer.json
 - composer.lock
+
+4. A tener en cuenta:
+El "Raw" en SoapUI te muestra exactamente lo que se envía por la red al servidor, en bruto (headers + body), sin que SoapUI lo "embellezca". Sirve para depurar porque:
+
+Verificas la URL real a la que se está apuntando (en este caso http://localhost/1.SopaService/InsertCategoria.php).
+Verificas el SOAPAction — algunos servidores son estrictos con este valor y si no coincide con lo que el servicio espera, puede fallar.
+Verificas headers como Content-Type, Content-Length, etc. — si el Content-Length no coincide con el tamaño real del XML, el servidor puede cortar la lectura o fallar.
+Verificas el body XML completo (que normalmente sigue debajo de los headers que mostraste) — para confirmar que los tags, namespaces y datos están bien formados y coinciden con lo que el WSDL espera.
+
+Es útil porque la respuesta "amigable" de SoapUI a veces oculta errores; el Raw te muestra la verdad cruda de lo que realmente se transmitió y lo que realmente respondió el servidor (incluyendo errores PHP que rompen el XML, como el error de conexión a la base de datos que viste antes).
+Para tu caso: si después de este Raw (en la respuesta) ves algo como ¡Error!: SQLSTATE... en lugar de un XML válido, confirma que el problema sigue siendo la conexión a la base de datos (contraseña de root), no el SOAP en sí.
