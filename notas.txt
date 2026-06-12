@@ -1,0 +1,10 @@
+1. Colocamos el comando:
+composer require nusoap
+
+2. Marcamos la opcion 1:
+[1] econea/nusoap
+
+3. Vemos que se nos descargo una archivo:
+- vendor
+- composer.json
+- composer.lock
