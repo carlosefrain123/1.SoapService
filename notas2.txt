@@ -20,3 +20,19 @@ El bunker te devuelve la respuesta (return array("Resultado" => true)): Te entre
 
 
 En resumen para el niño (versión zombie): Llega un sobreviviente, entrega sus datos en la reja, el guardia finge anotarlo en el registro oficial del bunker y le da un "pase verde" (true) automáticamente — pero en realidad nadie quedó anotado de verdad todavía. Es solo el portón abriéndose; falta construir la oficina donde realmente se guarda el registro (la base de datos).
+
+
+
+versión 2 (mundo zombie)
+Ahora el "guardia" del bunker ya no finge — de verdad anota al sobreviviente en el registro oficial.
+Lo nuevo:
+
+conexion.php (la oficina de registros del bunker): Define una clase Conectar que abre la conexión a la base de datos (PDO hacia MySQL, base soap). Es como la oficina central donde está el libro de registros oficial. También tiene set_names() para asegurar que el idioma/alfabeto (UTF-8) sea el correcto, por si el sobreviviente tiene tildes o ñ en su nombre.
+Usuario.php (la ficha del sobreviviente): La clase Usuario hereda de Conectar (es decir, tiene acceso a la oficina de registros). Su método insert_usuario() recibe nombre, apellido y correo, y ejecuta un INSERT en la tabla tm_usuario, dejando al sobreviviente anotado oficialmente con estado '1' (activo).
+InsertCategoriaService actualizado: Ahora, antes de responder "true", el guardia:
+
+Va a la oficina de registros (require conexion.php).
+Saca la ficha (require Usuario.php).
+Crea una nueva ficha (new Usuario()).
+Llama a insert_usuario(...) con los datos del sobreviviente, que se guardan de verdad en la base de datos.
+Recién ahí responde Resultado => true.

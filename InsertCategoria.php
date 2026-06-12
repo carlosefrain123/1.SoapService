@@ -54,12 +54,24 @@ $server->register(
 
 // Función que ejecuta la lógica del servicio cuando se invoca "InsertCategoriaService"
 function InsertCategoriaService($request){
-    // Aquí debería ir la lógica real (ej. insertar en base de datos)
-    // De momento solo retorna un resultado fijo en true
+    // Trae la "llave" para abrir la conexión con la base de datos
+    require_once "config/conexion.php";
+    // Trae la "ficha de registro" donde está la lógica para guardar usuarios
+    require_once "models/Usuario.php";
+
+    // Crea un nuevo objeto Usuario (hereda la conexión de Conectar)
+    $usuario = new Usuario();
+
+    // Llama al método que realmente inserta los datos en la base de datos
+    // Usa los datos que llegaron en el sobre SOAP ($request)
+    $usuario->insert_usuario($request["usu_nom"], $request["usu_ape"], $request["usu_correo"]);
+
+    // Una vez guardado, responde que todo salió bien
     return array(
         "Resultado" => true
     );
 }
+
 
 // Captura el contenido crudo (XML SOAP) enviado por el cliente vía POST
 $POST_DATA = file_get_contents("php://input");
